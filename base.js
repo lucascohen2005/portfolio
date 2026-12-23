@@ -3,6 +3,7 @@
 let lang = new URLSearchParams(location.search).get("lang");
 try { lang = lang || localStorage.getItem("lang"); } catch {}
 lang = lang === "en" ? "en" : "es";
+try { localStorage.setItem("lang", lang); } catch {} // se mantiene al pasar de un sitio a otro
 const t = (es, en) => (lang === "en" ? en : es);
 
 function applyLang() {
