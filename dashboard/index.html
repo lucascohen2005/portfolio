@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es" data-title-es="Ventas de Par Impar" data-title-en="Par Impar sales">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ventas de Par Impar</title>
+<meta name="description" content="Dashboard demostrativo de ventas con filtros, gráficos, tabla y exportación a CSV. Datos simulados.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--ink:#17152a;--sec:#565369;--rule:#dcdbe6;--blue:#2740e0;--prev:#8f8ca3;--up:#0b7a4b;--down:#b3261e}
+body{font:16px/1.5 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:#fff}
+.demo{background:var(--ink);color:#fff}
+.top{background:var(--blue);color:#fff;padding:22px max(5vw,20px) 24px}
+.top h1{font-size:clamp(26px,3vw,40px);line-height:1.12;font-weight:600;letter-spacing:-.02em;max-width:26em}
+.top p{margin-top:6px;color:#dfe3ff}
+main{padding:0 max(5vw,20px) 56px}
+.filters{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;padding:18px 0;border-bottom:1px solid var(--rule)}
+.filters label,fieldset{display:grid;gap:4px;font-size:14px;color:var(--sec);border:0;padding:0;margin:0}
+legend{padding:0;margin-bottom:4px}
+.seg{display:flex}.seg button{border:1px solid var(--ink);background:#fff;min-height:44px;padding:0 16px;font-size:15px;margin-left:-1px}
+.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}
+.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+select,input[type=search]{border:1px solid var(--ink);border-radius:8px;min-height:44px;padding:0 12px;font-size:16px;background:#fff;color:var(--ink);max-width:100%}
+.btn{border:1px solid var(--ink);background:#fff;border-radius:8px;min-height:44px;padding:0 18px;font-weight:600}.btn:hover{background:#eef0ff}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.kpi div{padding:20px 20px 20px 0}.kpi div+div{padding-left:20px;border-left:1px solid var(--rule)}
+.kpi dt{font-size:15px;color:var(--sec)}.kpi dd{font-size:clamp(24px,2.7vw,38px);font-weight:600;line-height:1.15;letter-spacing:-.02em}
+.kpi small{font-size:14px;font-weight:500}
+.up{color:var(--up)}.down{color:var(--down)}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);padding:28px 0;border-bottom:1px solid var(--rule)}
+h2{font-size:20px;font-weight:600;line-height:1.25}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--sec);margin-top:4px}
+.key i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+#line{display:block;width:100%;height:320px;touch-action:pan-y;margin-top:10px}
+#line text{font-size:13px;fill:var(--sec)}
+.plot{position:relative}
+#tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--ink);border-radius:8px;padding:8px 12px;font-size:14px;top:20px;white-space:nowrap}
+#tip b{font-size:16px}#tip i{display:inline-block;width:14px;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.bars{margin-top:14px;display:grid;gap:12px}
+.bars li{font-size:15px}.bars li div{display:flex;justify-content:space-between;gap:12px}
+.bars i{display:block;height:12px;background:var(--blue);border-radius:0 4px 4px 0;margin-top:4px;min-width:2px}
+details{margin-top:12px;font-size:15px}summary{cursor:pointer;min-height:32px}
+.scroll{overflow-x:auto;max-height:300px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+th button{background:none;border:0;padding:0;font-weight:600;min-height:32px}.n{text-align:right}.n+td:not(.n),.n+th:not(.n){padding-left:28px}
+.oh{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;padding:28px 0 12px}
+.oh>div{display:flex;flex-wrap:wrap;gap:12px}
+.pg{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:16px}.pg div{display:flex;gap:8px}
+.btn:disabled{opacity:.4;cursor:default}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi div:nth-child(3){padding-left:0;border-left:0}.kpi div:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media(max-width:600px){.orders thead{display:none}.orders tr{display:grid;grid-template-columns:1fr auto;padding:10px 0;border-bottom:1px solid var(--rule)}.orders td,.orders .n+td:not(.n){border:0;padding:2px 0;white-space:normal}.orders td:nth-child(even){text-align:right}.orders td:nth-child(5){text-align:left}.orders td:nth-child(5)::before{content:attr(data-l)}.seg button{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="demo"><span data-en="Demo project with simulated data from a fictional shop. <a href='../'>See portfolio</a>">Proyecto demostrativo con datos simulados de una tienda ficticia. <a href="../">Ver portfolio</a></span><button id="lang" type="button">English</button></div>
+<header class="top"><h1 id="head"></h1><p id="range"></p></header>
+<main>
+<div class="filters">
+  <fieldset><legend data-en="Period">Período</legend><div class="seg" id="per"></div></fieldset>
+  <label><span data-en="Channel">Canal</span><select id="ch"></select></label>
+  <label><span data-en="Product">Producto</span><select id="pr"></select></label>
+</div>
+<dl class="kpi" id="kpi"></dl>
+<div class="cols">
+  <section><h2 id="lt"></h2><div class="key" id="key"></div><div class="plot"><svg id="line" tabindex="0" role="img"></svg><div id="tip" hidden></div></div>
+    <details><summary data-en="View chart data">Ver los datos del gráfico</summary><div class="scroll"><table id="ldata"></table></div></details>
+    <h2 style="margin-top:32px" data-en="Sales by channel">Ventas por canal</h2><ul class="bars" id="bc"></ul></section>
+  <div style="display:grid;gap:32px;align-content:start">
+    <section><h2 data-en="Sales by product">Ventas por producto</h2><ul class="bars" id="bp"></ul></section></div>
+</div>
+<section>
+  <div class="oh"><h2 id="ot"></h2><div><input id="q" type="search"><button class="btn" id="csv" type="button" data-en="Export CSV">Exportar CSV</button></div></div>
+  <table class="orders"><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table>
+  <div class="pg"><span id="pi"></span><div><button class="btn" id="prev" type="button" data-en="Previous">Anterior</button><button class="btn" id="next" type="button" data-en="Next">Siguiente</button></div></div>
+</section>
+</main>
+<script src="../base.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+// Datos simulados: 2 años de pedidos, siempre iguales (generador con semilla).
+let seed=7;const rnd=()=>{seed=(seed+0x6D2B79F5)|0;let x=Math.imul(seed^seed>>>15,1|seed);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
+const PR=[["Lunes y martes","Monday & Tuesday",12,1],["Limonada de mar","Seaside lemonade",14,1.5],["Jaque al tío","Uncle's checkmate",12,.8],["Tormenta chica","Small storm",14,.7],["Te estoy viendo","I see you",14,1.9],["Marinero en tierra","Sailor ashore",12,.9],["Domingo inglés","English Sunday",13,.5],["Insomnio","Insomnia",14,1.2]];
+const CH=[["Sitio web","Website",.5],["Instagram","Instagram",.3],["Marketplace","Marketplace",.2]];
+const ST=[["Entregado","Delivered"],["En camino","Shipped"],["Devuelto","Returned"]];
+const pick=(a,k)=>{let r=rnd()*a.reduce((s,x)=>s+x[k],0);for(let i=0;i<a.length;i++)if((r-=a[i][k])<0)return i;return a.length-1};
+const DAY=864e5,END=Date.UTC(2026,10,30),N=730,O=[];
+for(let d=N-1;d>=0;d--){const day=END-d*DAY,D=new Date(day),grow=3.4+(N-d)/N*3.4,sea=1+.28*Math.sin((D.getUTCMonth()-8)/12*2*Math.PI),wk=[.8,1.15,1,1,1.05,1.2,.95][D.getUTCDay()];
+  const n=Math.round(grow*sea*wk*(.65+rnd()*.7));for(let i=0;i<n;i++){const p=pick(PR,3),q=1+Math.floor(rnd()*rnd()*4);O.push({id:1001+O.length,day,p,c:pick(CH,2),q,v:q*PR[p][2],s:d<4&&rnd()<.8?1:rnd()<.04?2:0})}}
+let per=84,sort=["day",-1],page=0,rows=[],pts=[],geo;
+const loc=()=>t("es-AR","en-US"),num=n=>Math.round(n).toLocaleString(loc()),usd=n=>"USD "+num(n);
+const L=a=>a[lang==="en"?1:0];
+const fd=(d,o={day:"numeric",month:"short"})=>new Date(d).toLocaleDateString(loc(),{timeZone:"UTC",...o});
+const full={day:"numeric",month:"short",year:"numeric"};
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+function slice(from,to){const c=$("ch").value,p=$("pr").value;return O.filter(o=>o.day>from&&o.day<=to&&(c===""||o.c==c)&&(p===""||o.p==p))}
+function labels(){
+  $("per").innerHTML=[[30,t("30 días","30 days")],[84,t("12 semanas","12 weeks")],[364,t("52 semanas","52 weeks")]].map(([d,n])=>`<button type="button" data-d="${d}" aria-pressed="${d===per}">${n}</button>`).join("");
+  for(const[id,arr]of[["ch",CH],["pr",PR]]){const v=$(id).value;$(id).innerHTML=`<option value="">${t("Todos","All")}</option>`+arr.map((a,i)=>`<option value="${i}">${esc(L(a))}</option>`).join("");$(id).value=v}
+  $("q").placeholder=t("Buscar pedido o producto","Search order or product");$("q").setAttribute("aria-label",$("q").placeholder)}
+function render(){
+  const from=END-per*DAY,cur=slice(from,END),old=slice(from-per*DAY,from);
+  const a=sum(cur,o=>o.v),b=sum(old,o=>o.v),pc=(x,y)=>y?(x-y)/y*100:0,g=pc(a,b);
+  $("head").textContent=Math.abs(g)<1?t(`Las ventas se mantienen en ${usd(a)}`,`Sales are steady at ${usd(a)}`):g>0?t(`Las ventas subieron ${num(g)} % y llegaron a ${usd(a)}`,`Sales rose ${num(g)}% to ${usd(a)}`):t(`Las ventas bajaron ${num(-g)} % y quedaron en ${usd(a)}`,`Sales fell ${num(-g)}% to ${usd(a)}`);
+  $("range").textContent=t("Del ","")+fd(from+DAY,full)+t(" al "," to ")+fd(END,full)+t(", comparado con los ",", compared with the previous ")+per+t(" días anteriores"," days");
+  const tk=x=>x.length?sum(x,o=>o.v)/x.length:0,rt=x=>x.length?x.filter(o=>o.s===2).length/x.length*100:0,dec=n=>n.toLocaleString(loc(),{minimumFractionDigits:1,maximumFractionDigits:1});
+  const K=[[t("Ventas","Sales"),usd(a),g,1,"%"],[t("Pedidos","Orders"),num(cur.length),pc(cur.length,old.length),1,"%"],[t("Ticket promedio","Average order"),"USD "+tk(cur).toLocaleString(loc(),{minimumFractionDigits:2,maximumFractionDigits:2}),pc(tk(cur),tk(old)),1,"%"],[t("Devoluciones","Returns"),dec(rt(cur))+t(" %","%"),rt(cur)-rt(old),-1,t("puntos","points")]];
+  $("kpi").innerHTML=K.map(([l,v,d,dir,u])=>`<div><dt>${l}</dt><dd>${v}</dd><small class="${Math.abs(d)<.05?"":d*dir>0?"up":"down"}">${d>0?"▲":d<0?"▼":"="} ${dec(Math.abs(d))}${u==="%"?t(" %","%"):" "+u}</small></div>`).join("");
+  const w=per===30?1:per===84?7:28,nb=per/w;
+  const bin=(arr,end)=>{const r=Array(nb).fill(0);for(const o of arr)r[nb-1-Math.floor((end-o.day)/DAY/w)]+=o.v;return r};
+  const A=bin(cur,END),B=bin(old,from);
+  pts=A.map((v,i)=>({v,o:B[i],e:END-(nb-1-i)*w*DAY,s:END-(nb-1-i)*w*DAY-(w-1)*DAY}));
+  $("lt").textContent=w===1?t("Ventas por día","Sales per day"):w===7?t("Ventas por semana","Sales per week"):t("Ventas cada 4 semanas","Sales every 4 weeks");
+  $("key").innerHTML=`<span><i style="color:var(--blue)"></i>${t("Este período","This period")}</span><span><i style="color:var(--prev)"></i>${t("Período anterior","Previous period")}</span>`;
+  $("ldata").innerHTML=`<thead><tr><th>${t("Fechas","Dates")}</th><th class="n">${t("Este período","This period")}</th><th class="n">${t("Anterior","Previous")}</th></tr></thead><tbody>`+pts.map(p=>`<tr><td>${span(p)}</td><td class="n">${usd(p.v)}</td><td class="n">${usd(p.o)}</td></tr>`).join("")+"</tbody>";
+  bars("bp",PR,"p",cur);bars("bc",CH,"c",cur);draw();page=0;table(cur)}
+const span=p=>p.s===p.e?fd(p.e):fd(p.s)+" – "+fd(p.e);
+function bars(id,arr,k,cur){const r=arr.map((a,i)=>[L(a),sum(cur.filter(o=>o[k]===i),o=>o.v)]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1]),m=Math.max(1,...r.map(x=>x[1])),tot=sum(r,x=>x[1]);
+  $(id).innerHTML=r.map(([n,v])=>`<li title="${num(v/tot*100)} %"><div><span>${esc(n)}</span><span>${usd(v)}</span></div><i style="width:${v/m*100}%"></i></li>`).join("")}
+function draw(){const s=$("line"),W=s.clientWidth,H=320,l=52,r=14,T=14,b=30;if(!W||!pts.length)return;
+  const mx=Math.max(1,...pts.flatMap(p=>[p.v,p.o])),mag=10**Math.floor(Math.log10(mx/4)),st=[1,2,2.5,3,4,5,10].map(k=>k*mag).find(k=>k*4>=mx),top=st*4;
+  const x=i=>l+(W-l-r)*(pts.length>1?i/(pts.length-1):.5),y=v=>T+(H-T-b)*(1-v/top);geo={x,W};
+  const path=k=>pts.map((p,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(p[k]).toFixed(1)).join("");
+  let h="";for(let i=0;i<=4;i++)h+=`<path d="M${l} ${y(st*i)}H${W-r}" stroke="var(--rule)"/><text x="${l-8}" y="${y(st*i)+4}" text-anchor="end">${num(st*i)}</text>`;
+  const every=Math.ceil(pts.length/Math.max(2,Math.floor((W-l)/90)));
+  pts.forEach((p,i)=>{if((pts.length-1-i)%every===0&&x(i)>l+20)h+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i===pts.length-1?"end":"middle"}">${fd(p.e)}</text>`});
+  const z=pts.length-1;
+  h+=`<path d="${path("v")}L${x(z)} ${y(0)}L${x(0)} ${y(0)}Z" fill="var(--blue)" opacity=".1"/><path d="${path("o")}" fill="none" stroke="var(--prev)" stroke-width="2" stroke-linejoin="round"/><path d="${path("v")}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(z)}" cy="${y(pts[z].v)}" r="5" fill="var(--blue)" stroke="#fff" stroke-width="2"/><path id="hair" d="" stroke="var(--ink)"/>`;
+  s.innerHTML=h;s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.setAttribute("aria-label",$("lt").textContent+". "+$("head").textContent);$("tip").hidden=true}
+let at=-1;
+function tip(i){at=Math.max(0,Math.min(pts.length-1,i));const p=pts[at],X=geo.x(at),e=$("tip");$("hair").setAttribute("d",`M${X} 14V290`);
+  e.innerHTML=`${span(p)}<br><i style="color:var(--blue)"></i><b>${usd(p.v)}</b> ${t("este período","this period")}<br><i style="color:var(--prev)"></i><b>${usd(p.o)}</b> ${t("anterior","previous")}`;e.hidden=false;
+  e.style.left=Math.max(0,Math.min(geo.W-e.offsetWidth,X>geo.W/2?X-e.offsetWidth-12:X+12))+"px"}
+const hide=()=>{$("tip").hidden=true;$("hair")?.setAttribute("d","")};
+$("line").onpointermove=$("line").onpointerdown=e=>{const X=e.clientX-$("line").getBoundingClientRect().left;let k=0;pts.forEach((p,i)=>{if(Math.abs(geo.x(i)-X)<Math.abs(geo.x(k)-X))k=i});tip(k)};
+$("line").onpointerleave=$("line").onblur=hide;$("line").onfocus=()=>{if($("line").matches(":focus-visible"))tip(pts.length-1)};
+$("line").onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();tip(at+d)}};
+const COL=()=>[["id",t("Pedido","Order")],["day",t("Fecha","Date")],["p",t("Producto","Product")],["c",t("Canal","Channel")],["q",t("Pares","Pairs"),1],["v",t("Total","Total"),1],["s",t("Estado","Status")]];
+let base=[];
+function table(cur){if(cur)base=cur;const q=$("q").value.trim().toLowerCase();
+  rows=base.filter(o=>!q||String(o.id).includes(q)||L(PR[o.p]).toLowerCase().includes(q));
+  const[k,d]=sort,nm={p:o=>L(PR[o.p]),c:o=>L(CH[o.c]),s:o=>L(ST[o.s])}[k]||(o=>o[k]);
+  rows.sort((a,b)=>{const x=nm(a),y=nm(b);return(typeof x==="string"?x.localeCompare(y):x-y)*d||b.id-a.id});
+  const pp=12,pgs=Math.max(1,Math.ceil(rows.length/pp));page=Math.min(page,pgs-1);
+  $("ot").textContent=num(rows.length)+t(" pedidos"," orders");
+  $("th").innerHTML=COL().map(([c,n,r])=>`<th class="${r?"n":""}" aria-sort="${c===k?d>0?"ascending":"descending":"none"}"><button type="button" data-s="${c}">${n}${c===k?d>0?" ↑":" ↓":""}</button></th>`).join("");
+  $("tb").innerHTML=rows.slice(page*pp,page*pp+pp).map(o=>`<tr><td>#${o.id}</td><td>${fd(o.day,full)}</td><td>${esc(L(PR[o.p]))}</td><td>${L(CH[o.c])}</td><td class="n" data-l="${t("Pares","Pairs")}: ">${o.q}</td><td class="n">${usd(o.v)}</td><td>${L(ST[o.s])}</td></tr>`).join("")||`<tr><td colspan="7">${t("Ningún pedido coincide con la búsqueda.","No orders match your search.")}</td></tr>`;
+  $("pi").textContent=t(`Página ${page+1} de ${pgs}`,`Page ${page+1} of ${pgs}`);$("prev").disabled=!page;$("next").disabled=page>=pgs-1}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.d){per=+b.dataset.d;labels();render();document.querySelector(`[data-d="${per}"]`).focus()}
+  if(b.dataset.s){const k=b.dataset.s;sort=[k,sort[0]===k?-sort[1]:1];page=0;table();document.querySelector(`[data-s=${k}]`).focus()}});
+$("prev").onclick=()=>{page--;table()};$("next").onclick=()=>{page++;table()};
+$("q").oninput=()=>{page=0;table()};$("ch").onchange=$("pr").onchange=render;
+$("csv").onclick=()=>{const c=[COL().map(x=>x[1]),...rows.map(o=>[o.id,new Date(o.day).toISOString().slice(0,10),L(PR[o.p]),L(CH[o.c]),o.q,o.v,L(ST[o.s])])].map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(t(";",","))).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+c],{type:"text/csv"}));a.download=t("ventas","sales")+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+document.addEventListener("lang",()=>{labels();render()});applyLang();
+const ro=new ResizeObserver(draw);ro.observe($("line"));
+}</script>
+</body></html>
