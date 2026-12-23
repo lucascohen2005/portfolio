@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" data-title-es="Lucas, sitios web y datos" data-title-en="Lucas, websites and data">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucas, sitios web y datos</title>
+<meta name="description" content="Portfolio de Lucas, freelancer de Argentina: sitios web, tiendas y dashboards.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--ink:#1d1730;--cor:#ff7a59;--lil:#dcd3ff}
+body{font:18px/1.55 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);background:#fff}
+.demo{background:var(--cor);padding-top:14px}.demo b{font-size:22px}
+h1{font-size:clamp(40px,6vw,84px);line-height:1;font-weight:700;letter-spacing:-.035em;max-width:13em}
+h2{font-size:clamp(30px,4vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.025em}
+h3{font-size:22px;font-weight:600;line-height:1.25}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:8px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}.btn:hover{background:#3a3059}
+.hero{background:linear-gradient(var(--cor) 0 78%,#fff 78%);padding:clamp(28px,5vw,72px) max(5vw,20px) 0}
+.hero p{font-size:21px;max-width:32em;margin:22px 0 28px}
+.fan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,28px);margin-top:clamp(36px,5vw,64px);align-items:end}
+.fan a:nth-child(2){margin-bottom:clamp(12px,3vw,44px)}
+.shot{display:block;border-radius:10px;overflow:hidden;box-shadow:0 14px 40px #1d173047;background:#fff;border:1px solid #1d173022}
+.shot img{display:block;width:100%;height:auto}
+.fan .shot{transition:transform .2s}.fan .shot:hover{transform:translateY(-6px)}
+.job{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(32px,5vw,64px) 0;border-top:2px solid var(--ink)}
+.job:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.job:nth-of-type(even)>.shot{order:2}
+.job p{margin:12px 0 16px}.job ul{list-style:disc;padding-left:1.1em;margin-bottom:24px}.job li{margin-top:4px}
+.do{background:var(--lil)}
+.do ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,6vw,96px);margin-top:36px}
+.how .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+.how p+p{margin-top:16px}
+.end{background:var(--ink);color:#fff}.end p{margin-top:16px;max-width:36em;font-size:20px}
+@media(max-width:760px){.job,.job:nth-of-type(even),.do ul,.how .wrap{grid-template-columns:minmax(0,1fr)}.job:nth-of-type(even)>.shot{order:0}.fan{grid-template-columns:repeat(2,minmax(0,1fr))}.fan a:first-child{grid-column:1/-1}.fan a:nth-child(2){margin:0}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Lucas</b><button id="lang" type="button">English</button></div>
+<header class="hero"><div class="wrap">
+  <h1 data-en="Websites, shops and dashboards that work from day one">Sitios, tiendas y dashboards que funcionan desde el primer día</h1>
+  <p data-en="I'm Lucas, a freelancer from Argentina. I build small web and data projects with a clear scope and a fixed price.">Soy Lucas, freelancer de Argentina. Hago proyectos web y de datos chicos, con un alcance claro y precio cerrado.</p>
+  <a class="btn" href="#proyectos" data-en="See the projects">Ver los proyectos</a>
+  <div class="fan">
+    <a class="shot" href="empresa/"><img data-shot="empresa" width="1280" height="800" alt="Cenit Solar"></a>
+    <a class="shot" href="tienda/"><img data-shot="tienda" width="1280" height="800" alt="Par Impar"></a>
+    <a class="shot" href="dashboard/"><img data-shot="dashboard" width="1280" height="800" alt="Dashboard"></a></div>
+</div></header>
+<main>
+<section class="band" id="proyectos"><div class="wrap">
+  <h2 style="margin-bottom:12px" data-en="Three projects you can try">Tres proyectos para probar</h2>
+  <p style="margin-bottom:40px;max-width:44em" data-en="They are demo projects: the companies and data are fictional, the sites are real and work. Open them on your phone too.">Son proyectos demostrativos: las empresas y los datos son ficticios, los sitios son reales y funcionan. Abrilos también en el celular.</p>
+  <article class="job"><a class="shot" href="empresa/"><img data-shot="empresa" loading="lazy" width="1280" height="800" alt=""></a><div>
+    <h3 data-en="Company website">Sitio web de empresa</h3>
+    <p data-en="Cenit Solar installs solar panels. The site explains the service and lets visitors work out their savings before they call.">Cenit Solar instala paneles solares. El sitio explica el servicio y deja calcular el ahorro antes de llamar.</p>
+    <ul><li data-en="Savings calculator">Calculadora de ahorro</li><li data-en="Interactive illustration drawn in code">Ilustración interactiva hecha con código</li><li data-en="Contact form with validation">Formulario de contacto con validación</li></ul>
+    <a class="btn" href="empresa/" data-en="Open Cenit Solar">Abrir Cenit Solar</a></div></article>
+  <article class="job"><a class="shot" href="tienda/"><img data-shot="tienda" loading="lazy" width="1280" height="800" alt=""></a><div>
+    <h3 data-en="Online shop">Tienda online</h3>
+    <p data-en="Par Impar sells socks that don't match. Shoppers can filter, build their own pair and see the total with shipping.">Par Impar vende medias que no combinan. Se puede filtrar, armar un par propio y ver el total con envío.</p>
+    <ul><li data-en="Cart that remembers your order">Carrito que recuerda tu pedido</li><li data-en="Product builder">Armador de productos</li><li data-en="Ready to connect a payment method">Lista para conectar un medio de pago</li></ul>
+    <a class="btn" href="tienda/" data-en="Open Par Impar">Abrir Par Impar</a></div></article>
+  <article class="job"><a class="shot" href="dashboard/"><img data-shot="dashboard" loading="lazy" width="1280" height="800" alt=""></a><div>
+    <h3 data-en="Sales dashboard">Dashboard de ventas</h3>
+    <p data-en="Two years of simulated orders from that shop, summed up in one screen that answers how sales are going.">Dos años de pedidos simulados de esa tienda, resumidos en una pantalla que responde cómo van las ventas.</p>
+    <ul><li data-en="Filters by period, channel and product">Filtros por período, canal y producto</li><li data-en="Comparison with the previous period">Comparación con el período anterior</li><li data-en="Search, sorting and CSV export for Excel">Búsqueda, orden y exportación a CSV para Excel</li></ul>
+    <a class="btn" href="dashboard/" data-en="Open the dashboard">Abrir el dashboard</a></div></article>
+</div></section>
+<section class="band do"><div class="wrap">
+  <h2 data-en="What I can do for you">En qué te puedo ayudar</h2>
+  <ul>
+    <li><h3 data-en="Landing pages and websites">Landing pages y sitios web</h3><p data-en="New sites or redesigns, for phone and computer.">Sitios nuevos o rediseños, para celular y computadora.</p></li>
+    <li><h3 data-en="Dashboards and spreadsheets">Dashboards y planillas</h3><p data-en="Excel and Google Sheets, clean data and clear charts.">Excel y Google Sheets, datos ordenados y gráficos claros.</p></li>
+    <li><h3 data-en="Data entry and PDF to Excel">Carga de datos y PDF a Excel</h3><p data-en="Documents turned into tables you can use.">Documentos convertidos en tablas que se pueden usar.</p></li>
+    <li><h3 data-en="Small automations">Automatizaciones chicas</h3><p data-en="Python scripts for repetitive tasks.">Scripts de Python para tareas repetitivas.</p></li></ul>
+</div></section>
+<section class="band how"><div class="wrap">
+  <h2 data-en="How I work">Cómo trabajo</h2>
+  <div><p data-en="We agree in writing on what is included, the price and the date. You see progress before the end and can ask for the changes we agreed on.">Acordamos por escrito qué incluye, el precio y la fecha. Ves avances antes del final y podés pedir los cambios acordados.</p>
+  <p data-en="I develop with artificial intelligence tools, and I direct and review every delivery myself. That is how I keep timelines short. If a job is beyond what I can do well, I say so before starting.">Desarrollo con herramientas de inteligencia artificial, y dirijo y reviso cada entrega. Así mantengo plazos cortos. Si un trabajo excede lo que puedo hacer bien, lo digo antes de empezar.</p></div>
+</div></section>
+<section class="band end"><div class="wrap"><h2 data-en="Have a project in mind?">¿Tenés un proyecto?</h2>
+  <p data-en="Message me on the platform where you found this portfolio, and tell me what you need and by when.">Escribime por la plataforma donde encontraste este portfolio y contame qué necesitás y para cuándo.</p></div></section>
+</main>
+<script src="base.js"></script>
+<script>
+document.addEventListener("lang",()=>{for(const i of document.querySelectorAll("[data-shot]"))i.src=`img/${i.dataset.shot}-${lang}.jpg`});
+applyLang();
+</script>
+</body></html>
