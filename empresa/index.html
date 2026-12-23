@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es" data-title-es="Cenit Solar" data-title-en="Cenit Solar">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cenit Solar</title>
+<meta name="description" content="Sitio demostrativo de una empresa ficticia de instalación de paneles solares.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--ink:#102a3c;--sky:#a9d9f5;--sun:#ffd23f;--red:#d93a17;--deep:#0f4a5c}
+body{font:17px/1.55 Outfit,system-ui,sans-serif;color:var(--ink);background:#fff}
+.demo{background:var(--ink);color:#fff}
+h1{font-size:clamp(38px,5.4vw,68px);line-height:1.02;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08;font-weight:600;letter-spacing:-.015em}
+h3{font-size:22px;font-weight:600;line-height:1.25}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#b92f10}
+.hero{position:relative;background:linear-gradient(#8ccaf0,#e4f4fc);overflow:hidden}
+.dusk{position:absolute;inset:0;background:linear-gradient(#f7b48e,#ffe6c4);opacity:0}
+nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;padding:18px max(5vw,20px)}
+nav b{font-size:24px;letter-spacing:-.02em}
+nav div{display:flex;flex-wrap:wrap;gap:4px 24px}
+nav div a{color:inherit;text-decoration:none;padding:8px 0}nav div a:hover{text-decoration:underline}
+.pitch{position:relative;z-index:2;padding:clamp(20px,4vw,56px) max(5vw,20px) 0;max-width:760px}
+.pitch p{font-size:19px;max-width:26em;margin:18px 0 26px}
+.scene{position:relative;display:block;width:100%;height:clamp(320px,44vw,600px);margin-top:clamp(-250px,-17vw,0px);overflow:visible}
+.hour{position:absolute;z-index:3;left:max(5vw,20px);bottom:24px;background:#fff;border-radius:18px;padding:14px 20px 16px;width:min(330px,calc(100vw - 40px));box-shadow:0 10px 30px #102a3c33}
+.hour strong{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.hour label{font-size:15px}
+input[type=range]{width:100%;accent-color:var(--red);height:32px;margin:0}
+.calc{background:var(--sun)}
+.calc .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
+.calc output{font-size:44px;font-weight:700;line-height:1.1;display:block;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:2px solid var(--ink);padding-top:22px;margin-top:26px}
+.res dt{font-size:15px}.res dd{font-size:clamp(28px,3.4vw,46px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.note{font-size:14px;margin-top:22px;max-width:60ch}
+.svc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:44px}
+.svc svg{height:150px;width:100%;border-radius:18px;margin-bottom:18px;display:block}
+.svc p{margin-top:8px}
+.steps{background:var(--deep);color:#fff}
+.steps ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px}
+.steps li{border-top:4px solid var(--sun);padding:20px 24px 0 0}
+.steps li span{color:#ffe28a;font-weight:500}.steps li p{margin-top:8px;color:#dcecf0}
+.faq .wrap,.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+details{border-bottom:1px solid #b9c9d1;padding:18px 0}details:first-child{padding-top:0}
+summary{font-size:20px;font-weight:500;cursor:pointer}details p{margin-top:10px;max-width:62ch}
+.contact{background:var(--sky)}
+.contact p{margin-top:16px;max-width:36ch}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
+form label{display:grid;gap:6px;font-weight:500}form .full{grid-column:1/-1}
+form input,form textarea{border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:12px 14px;font-size:16px;width:100%}
+form .btn{justify-self:start}#sent{font-weight:600;margin:0;max-width:none}
+footer{background:var(--ink);color:#fff;padding:32px max(5vw,20px);display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer a{color:#fff}
+@media(max-width:820px){.calc .wrap,.svc,.faq .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.steps ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.scene{margin-top:0}.hour{position:relative;left:auto;bottom:auto;margin:-40px auto 20px}}
+@media(max-width:480px){form,.steps ol{grid-template-columns:minmax(0,1fr)}.res{gap:12px}nav div{gap:4px 18px}}
+</style>
+</head>
+<body>
+<div class="demo"><span data-en="Demo project. Cenit Solar is a fictional company. <a href='../'>See portfolio</a>">Proyecto demostrativo. Cenit Solar es una empresa ficticia. <a href="../">Ver portfolio</a></span><button id="lang" type="button">English</button></div>
+<header class="hero">
+  <div class="dusk" id="dusk"></div>
+  <nav><b>Cenit Solar</b><div>
+    <a href="#ahorro" data-en="Savings">Ahorro</a><a href="#servicios" data-en="Services">Servicios</a><a href="#proceso" data-en="Process">Proceso</a><a href="#contacto" data-en="Contact">Contacto</a></div></nav>
+  <div class="pitch">
+    <h1 data-en="Your roof can pay the power bill">Tu techo puede pagar la luz</h1>
+    <p data-en="We design, install and maintain solar panels for homes and small businesses. One team, from the first visit to the switch-on.">Diseñamos, instalamos y mantenemos paneles solares para casas y comercios. Un solo equipo, desde la primera visita hasta el encendido.</p>
+    <a class="btn" href="#contacto" data-en="Request a visit">Pedir una visita</a>
+  </div>
+  <svg class="scene" viewBox="0 0 1400 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="pan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2f6f9f"/><stop offset="1" stop-color="#143b5e"/></linearGradient>
+      <linearGradient id="h1g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8fc7a2"/><stop offset="1" stop-color="#6bb084"/></linearGradient>
+      <linearGradient id="h2g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#58a271"/><stop offset="1" stop-color="#3c8159"/></linearGradient>
+      <radialGradient id="glow"><stop stop-color="#fff3b8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g id="sun"><circle r="150" fill="url(#glow)"/><circle r="54" fill="#ffd23f"/></g>
+    <path d="M0 420C180 330 340 350 520 400S900 330 1080 360 1300 330 1400 350V600H0Z" fill="#bfe0cf"/>
+    <path d="M0 480C220 400 420 430 640 460S1080 400 1400 440V600H0Z" fill="url(#h1g)"/>
+    <path d="M0 540C260 490 520 520 760 515S1180 500 1400 520V600H0Z" fill="url(#h2g)"/>
+    <g transform="translate(180)">
+      <path d="M560 530h470l-60 16H590Z" fill="#2c6a48"/>
+      <path d="M600 380h200v150H600Z" fill="#f3e3cf"/><path d="M800 380h200v150H800Z" fill="#fff8ee"/>
+      <path d="M600 380 700 262 800 380Z" fill="#f3e3cf"/>
+      <path d="M700 250h222l108 138H806Z" fill="#b8452a"/>
+      <path d="M700 250 580 388h24l96-112 104 112h4Z" fill="#8e3018"/>
+      <g id="panels"></g>
+      <path d="M660 440h60v90h-60Z" fill="#0f4a5c"/><circle cx="710" cy="488" r="3.5" fill="#ffd23f"/>
+      <path d="M836 424h56v54h-56ZM916 424h56v54h-56Z" fill="#7fb9d8"/><path d="M836 424h56l-56 54ZM916 424h56l-56 54Z" fill="#a9d9f5"/>
+      <path d="M828 478h72v7h-72ZM908 478h72v7h-72Z" fill="#d9c4aa"/>
+      <circle cx="700" cy="340" r="15" fill="#7fb9d8"/>
+    </g>
+    <g transform="translate(200)"><path d="M1108 470h14v70h-14Z" fill="#6d4a35"/><path d="M1115 340c52 0 74 42 62 80 8 40-26 66-62 66s-70-26-62-66c-12-38 10-80 62-80Z" fill="#2f7a4f"/><path d="M1115 340c-52 0-74 42-62 80-8 40 26 66 62 66-26-20-34-50-20-74-14-34-4-60 20-72Z" fill="#4c9a69"/></g>
+    <g transform="translate(150)"><path d="M448 490h12v56h-12Z" fill="#6d4a35"/><path d="M454 396c36 0 52 30 44 58 6 28-18 46-44 46s-50-18-44-46c-8-28 8-58 44-58Z" fill="#2f7a4f"/><path d="M454 396c-36 0-52 30-44 58-6 28 18 46 44 46-18-14-24-36-14-52-10-24-2-42 14-52Z" fill="#4c9a69"/></g>
+  </svg>
+  <div class="hour">
+    <label for="hour" data-en="Move the sun: production of a 5 kW home system">Mové el sol: producción de un equipo hogareño de 5 kW</label>
+    <strong id="kw"></strong>
+    <input id="hour" type="range" min="6" max="20" step="0.25" value="11">
+  </div>
+</header>
+<main>
+<section class="band calc" id="ahorro"><div class="wrap">
+  <div><h2 data-en="How much could you save?">¿Cuánto podrías ahorrar?</h2>
+    <label for="bill" style="display:block;margin-top:22px" data-en="Your monthly power bill">Tu factura de luz por mes</label>
+    <output id="billOut" for="bill"></output>
+    <input id="bill" type="range" min="30" max="300" step="5" value="90"></div>
+  <div><p style="font-size:20px" data-en="With a system that covers 80% of your usage:">Con un equipo que cubre el 80 % de tu consumo:</p>
+    <dl class="res"><div><dt data-en="Panels">Paneles</dt><dd id="rPan"></dd></div><div><dt data-en="Yearly savings">Ahorro anual</dt><dd id="rSav"></dd></div><div><dt data-en="Payback">Se paga en</dt><dd id="rPay"></dd></div></dl>
+    <p class="note" data-en="Illustrative estimate: USD 0.12 per kWh, 550 W panels, 120 kWh per month per installed kW, and USD 1,100 per installed kW.">Estimación ilustrativa: USD 0,12 por kWh, paneles de 550 W, 120 kWh por mes por kW instalado y USD 1.100 por kW instalado.</p></div>
+</div></section>
+<section class="band" id="servicios"><div class="wrap">
+  <h2 data-en="From one roof to a whole business">Desde un techo hasta un comercio entero</h2>
+  <div class="svc">
+    <article><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#a9d9f5" d="M0 0h400v150H0z"/><circle cx="330" cy="40" r="24" fill="#ffd23f"/><path d="M0 150 130 42h190l80 66v42Z" fill="#b8452a"/><path d="M130 62h70l-40 62H64ZM212 62h70l0 62H174Z" fill="#1d4d75"/><path d="M165 62l-54 62M88 93h92M247 62l-20 62M194 93h88" stroke="#7fb9d8" stroke-width="2.5"/></svg>
+      <h3 data-en="Homes">Casas</h3><p data-en="Grid-connected systems sized to your usage, with roof study, paperwork and monitoring from your phone.">Equipos conectados a la red según tu consumo, con estudio del techo, trámites y seguimiento desde el celular.</p></article>
+    <article><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#ffd23f" d="M0 0h400v150H0z"/><path d="M60 60h280v90H60Z" fill="#fff"/><path d="M60 60h280v26c0 12-40 12-40 0 0 12-40 12-40 0 0 12-40 12-40 0 0 12-40 12-40 0 0 12-40 12-40 0 0 12-40 12-40 0 0 12-40 12-40 0Z" fill="#d93a17"/><path d="M84 108h90v42H84Z" fill="#7fb9d8"/><path d="M220 104h50v46h-50Z" fill="#0f4a5c"/><path d="M96 60l24-34h64l-10 34ZM196 60l10-34h64l10 34Z" fill="#1d4d75"/></svg>
+      <h3 data-en="Businesses">Comercios</h3><p data-en="Daytime usage is where solar pays off fastest. We work around your opening hours.">El consumo de día es donde el sol rinde más rápido. Trabajamos sin interrumpir tu horario.</p></article>
+    <article><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#0f4a5c" d="M0 0h400v150H0z"/><rect x="140" y="22" width="120" height="112" rx="14" fill="#fff"/><path d="M140 100h120v20a14 14 0 0 1-14 14h-92a14 14 0 0 1-14-14Z" fill="#dcecf0"/><rect x="176" y="12" width="48" height="14" rx="5" fill="#a9d9f5"/><path d="M206 38l-30 38h20l-6 32 32-42h-20Z" fill="#d93a17"/></svg>
+      <h3 data-en="Batteries and maintenance">Baterías y mantenimiento</h3><p data-en="Backup for outages, plus yearly cleaning and inspection so the system keeps its output.">Respaldo para cortes de luz, y limpieza y control anual para que el equipo no pierda rendimiento.</p></article>
+  </div>
+</div></section>
+<section class="band steps" id="proceso"><div class="wrap">
+  <h2 data-en="Four weeks from visit to switch-on">Cuatro semanas entre la visita y el encendido</h2>
+  <ol>
+    <li><span data-en="Week 1">Semana 1</span><h3 data-en="Visit and study">Visita y estudio</h3><p data-en="We measure the roof, shade and usage.">Medimos el techo, las sombras y el consumo.</p></li>
+    <li><span data-en="Week 2">Semana 2</span><h3 data-en="Design and fixed quote">Diseño y precio cerrado</h3><p data-en="You see the layout and the full cost before deciding.">Ves la distribución y el costo total antes de decidir.</p></li>
+    <li><span data-en="Week 3">Semana 3</span><h3 data-en="Installation">Instalación</h3><p data-en="Usually two days on a home roof.">En una casa suelen ser dos días de obra.</p></li>
+    <li><span data-en="Week 4">Semana 4</span><h3 data-en="Connection">Conexión</h3><p data-en="We test, switch on and show you the app.">Probamos, encendemos y te mostramos la app.</p></li>
+  </ol>
+</div></section>
+<section class="band faq"><div class="wrap">
+  <h2 data-en="What everyone asks us">Lo que todos preguntan</h2>
+  <div>
+    <details open><summary data-en="Does it work on cloudy days?">¿Funciona en días nublados?</summary><p data-en="Yes, at a lower output. The design uses the yearly average, not the best day.">Sí, con menos producción. El diseño se calcula con el promedio del año, no con el mejor día.</p></details>
+    <details><summary data-en="What happens during a power cut?">¿Qué pasa si se corta la luz?</summary><p data-en="Without batteries the system switches off for safety. With batteries it keeps the circuits you choose running.">Sin baterías, el equipo se apaga por seguridad. Con baterías, mantiene los circuitos que elijas.</p></details>
+    <details><summary data-en="Do I need to change my roof?">¿Tengo que cambiar el techo?</summary><p data-en="Almost never. If it needs reinforcement, you will know in week one, before paying for anything.">Casi nunca. Si hace falta reforzarlo, lo sabés en la primera semana, antes de pagar.</p></details>
+  </div>
+</div></section>
+<section class="band contact" id="contacto"><div class="wrap">
+  <div><h2 data-en="Tell us about your roof">Contanos cómo es tu techo</h2><p data-en="Leave your details and we will suggest a day for the visit.">Dejanos tus datos y te proponemos un día para la visita.</p></div>
+  <form id="form">
+    <label><span data-en="Name">Nombre</span><input name="name" autocomplete="name" required></label>
+    <label><span data-en="Phone">Teléfono</span><input name="tel" type="tel" autocomplete="tel" required></label>
+    <label class="full"><span data-en="What do you want to power?">¿Qué querés alimentar?</span><textarea name="msg" rows="4"></textarea></label>
+    <button class="btn full" data-en="Request a visit">Pedir una visita</button>
+    <p id="sent" class="full" role="status"></p>
+  </form>
+</div></section>
+</main>
+<footer><b>Cenit Solar</b><span data-en="Fictional company created as a web design demo">Empresa ficticia creada como demostración de diseño web</span></footer>
+<script src="../base.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+// Paneles sobre el faldón derecho del techo (paralelogramo).
+let p="";for(let r=0;r<3;r++)for(let c=0;c<4;c++){
+  const pt=(u,v)=>{const x=(700+106*v)+u*(222+2*v),y=250+138*v;return x.toFixed(1)+" "+y.toFixed(1)};
+  const u=.09+c*.21,v=.12+r*.27;
+  p+=`<path d="M${pt(u,v)}L${pt(u+.19,v)}L${pt(u+.19,v+.23)}L${pt(u,v+.23)}Z" fill="url(#pan)" stroke="#8fc1e0" stroke-width="1.5"/>`}
+$("panels").innerHTML=p;
+const num=(n,d=0)=>n.toLocaleString(t("es-AR","en-US"),{minimumFractionDigits:d,maximumFractionDigits:d});
+function sun(){const h=+$("hour").value,k=(h-6)/14,a=Math.PI*k;
+  $("sun").setAttribute("transform",`translate(${(800+520*k).toFixed(1)} ${(430-330*Math.sin(a)).toFixed(1)})`);
+  $("dusk").style.opacity=Math.max(0,1-Math.sin(a)*1.8).toFixed(2);
+  const time=String(Math.floor(h)).padStart(2,"0")+":"+String(h%1*60).padStart(2,"0");
+  $("kw").textContent=`${num(4.4*Math.sin(a),1)} kW · ${time}`;$("hour").setAttribute("aria-valuetext",$("kw").textContent)}
+function calc(){const b=+$("bill").value,n=Math.ceil(b*.8/.12/120/.55),kw=n*.55,s=Math.min(kw*120*.12,b*.8)*12;
+  $("billOut").textContent="USD "+num(b);$("rPan").textContent=n;$("rSav").textContent="USD "+num(Math.round(s/10)*10);$("rPay").textContent=num(kw*1100/s,1)+t(" años"," years")}
+$("hour").oninput=sun;$("bill").oninput=calc;
+$("form").onsubmit=e=>{e.preventDefault();$("sent").textContent=t("Formulario validado. Como es una demostración, no se envió ningún dato.","Form validated. This is a demo, so no data was sent.")};
+document.addEventListener("lang",()=>{sun();calc();$("sent").textContent=""});applyLang();
+}</script>
+</body></html>
