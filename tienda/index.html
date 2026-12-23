@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es" data-title-es="Par Impar, medias" data-title-en="Par Impar socks">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Par Impar, medias</title>
+<meta name="description" content="Tienda online demostrativa de una marca ficticia de medias, con filtros y carrito funcional.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--ink:#1c1230;--pink:#ffb8d2;--blue:#2740e0;--red:#e8372c;--yel:#ffd02e}
+body{font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;color:var(--ink);background:#fff}
+.demo{background:var(--ink);color:#fff}
+h1{font-size:clamp(46px,6.6vw,100px);line-height:.92;font-weight:700;letter-spacing:-.045em}
+h2{font-size:clamp(32px,4.4vw,56px);line-height:1;font-weight:700;letter-spacing:-.03em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#1a2fb5}
+.hero{background:var(--pink);overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(5vw,20px)}
+.bar b{font-size:26px;letter-spacing:-.03em}
+#open{background:var(--ink);color:#fff;border:0;border-radius:10px;min-height:46px;padding:0 18px;font-weight:600}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:end;padding:0 max(5vw,20px)}
+.hero .txt{padding:clamp(16px,4vw,56px) 0 clamp(40px,6vw,84px);position:relative;z-index:1}
+.hero .txt p{font-size:20px;max-width:30em;margin:22px 0 28px}
+.line{display:flex;justify-content:center;align-self:start;gap:clamp(4px,1.2vw,18px);border-top:5px solid var(--ink);margin-right:calc(-1*max(5vw,20px))}
+.line svg{width:31%;transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+.line svg:nth-child(2){animation-delay:-2s}.line svg:nth-child(3){animation-delay:-3.4s}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.head{display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between;margin-bottom:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:600}
+.chips [aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
+.pic{border-radius:14px;padding:22px 12% 18px;overflow:hidden}
+.pic svg{display:block;width:100%;transition:transform .25s}
+.item:hover .pic svg{transform:rotate(-5deg) scale(1.04)}
+.item h3{font-size:20px;line-height:1.2;margin-top:14px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.row span{white-space:nowrap;font-weight:600}
+.item p{font-size:15px;margin:2px 0 12px}
+.buy{display:flex;gap:8px}
+.buy select{border:2px solid var(--ink);border-radius:10px;background:#fff;min-height:46px;padding:0 6px;font-size:16px;flex:0 1 92px}
+.buy button{flex:1;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;min-height:46px;padding:0 8px}
+.buy button:hover{background:#1a2fb5}
+.odd{background:var(--yel)}
+.odd .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.odd p{font-size:20px;margin:18px 0 26px;max-width:32em}
+.mix{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:480px;margin-inline:auto;width:100%}
+.info{background:var(--blue);color:#fff}
+.info .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,5vw,72px)}
+.info h3{font-size:26px;letter-spacing:-.02em;line-height:1.1;margin-bottom:8px}
+footer{background:var(--ink);color:#fff;padding:32px max(5vw,20px);display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+dialog{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(440px,100vw);max-width:none;border:0;padding:0;color:var(--ink);background:#fff}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#1c123099}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;background:var(--pink)}
+.dh h2{font-size:28px}.dh button{background:none;border:0;font-weight:600;min-height:44px;text-decoration:underline}
+#lines{flex:1;overflow-y:auto;padding:6px 22px}
+#lines li{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #d9d4e3}
+#lines svg{width:60px;display:block}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty button{width:44px;height:44px;border:2px solid var(--ink);background:#fff;border-radius:8px;font-size:20px;line-height:1}
+.qty b{min-width:26px;text-align:center}
+.df{padding:18px 22px 24px;border-top:2px solid var(--ink)}
+.df .btn{width:100%;margin-top:14px}.tot{display:flex;justify-content:space-between;font-size:24px;font-weight:700}
+.prog{height:10px;border-radius:5px;background:#ece7f3;margin:8px 0 16px;overflow:hidden}.prog i{display:block;height:100%;background:var(--red)}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.hero .in,.odd .wrap,.info .wrap{grid-template-columns:minmax(0,1fr)}.line{order:-1;margin-inline:calc(-1*max(5vw,20px));max-height:290px}.line svg{width:27%}.hero .txt{padding-top:20px}}
+@media(max-width:480px){.grid{gap:28px 14px}.buy{flex-direction:column}.buy select,.buy button{flex:none;width:100%}.item .row{display:block}}
+</style>
+</head>
+<body>
+<div class="demo"><span data-en="Demo project. Par Impar is a fictional shop. <a href='../'>See portfolio</a>">Proyecto demostrativo. Par Impar es una tienda ficticia. <a href="../">Ver portfolio</a></span><button id="lang" type="button">English</button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"><clipPath id="sock"><path d="M52 8H128V128C128 150 140 160 158 176 182 198 176 236 142 238 122 239 110 230 96 216L62 182C54 174 52 164 52 150Z"/></clipPath></defs></svg>
+<header class="hero">
+  <div class="bar"><b>Par Impar</b><button id="open" type="button"></button></div>
+  <div class="in">
+    <div class="txt"><h1 data-en="Socks that don't match on purpose">Medias que no combinan a propósito</h1>
+      <p data-en="Every pair is two different designs that get along. Combed cotton, made to be shown.">Cada par son dos diseños distintos que se llevan bien. Algodón peinado, hechas para mostrarse.</p>
+      <a class="btn" href="#tienda" data-en="Shop the socks">Ver las medias</a></div>
+    <div class="line" id="line" aria-hidden="true"></div>
+  </div>
+</header>
+<main>
+<section class="band" id="tienda"><div class="wrap">
+  <div class="head"><h2 data-en="Pick a pair">Elegí tu par</h2><div class="chips" id="chips" role="group"></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+<section class="band odd"><div class="wrap">
+  <div><h2 data-en="Make your own odd pair">Armá tu propio par impar</h2><p data-en="Left foot, right foot. Tap each sock to change its design and add the pair when you like it.">Pie izquierdo, pie derecho. Tocá cada media para cambiarle el diseño y sumá el par cuando te guste.</p><button class="btn" id="addMix" type="button" data-en="Add my pair for USD 14">Sumar mi par por USD 14</button></div>
+  <div class="mix" id="mix"></div>
+</div></section>
+<section class="band info"><div class="wrap">
+  <div><h3 data-en="Free shipping from USD 40">Envío gratis desde USD 40</h3><p data-en="Below that, shipping is USD 5.">Por debajo de ese monto, el envío cuesta USD 5.</p></div>
+  <div><h3 data-en="30 days to change your mind">30 días para arrepentirte</h3><p data-en="Exchange the size or design, unworn and with the label.">Cambiás talle o diseño, sin uso y con etiqueta.</p></div>
+  <div><h3 data-en="Two sizes that stretch">Dos talles que se estiran</h3><p data-en="S fits EU 35 to 39. L fits EU 40 to 45.">S va del 35 al 39. L va del 40 al 45.</p></div>
+</div></section>
+</main>
+<footer><b>Par Impar</b><span data-en="Fictional shop created as a web design demo">Tienda ficticia creada como demostración de diseño web</span></footer>
+<dialog id="cart" aria-labelledby="ct"><div class="dh"><h2 id="ct" data-en="Your cart">Tu carrito</h2><button id="close" type="button" data-en="Close">Cerrar</button></div><ul id="lines"></ul><div class="df" id="df"></div></dialog>
+<div class="sr" role="status" id="say"></div>
+<script src="../base.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+const C={k:"#1c1230",p:"#ffb8d2",b:"#2740e0",r:"#e8372c",y:"#ffd02e",w:"#fff",g:"#0f8f6a",l:"#bfe3ff"};
+// Cada diseño: fondo, detalle (puño, talón, punta) y dibujo que se repite.
+const D={
+ rayas:[C.w,C.r,24,`<path d="M0 0h24v12H0z" fill="${C.r}"/>`],
+ lunares:[C.b,C.y,32,`<circle cx="8" cy="8" r="6" fill="${C.y}"/><circle cx="24" cy="24" r="6" fill="${C.y}"/>`],
+ damero:[C.w,C.k,28,`<path d="M0 0h14v14H0zM14 14h14v14H14z" fill="${C.k}"/>`],
+ olas:[C.l,C.b,30,`<path d="M0 10q7.5-12 15 0t15 0M0 25q7.5-12 15 0t15 0" fill="none" stroke="${C.b}" stroke-width="5"/>`],
+ limones:[C.g,C.y,44,`<g transform="rotate(-30 14 14)"><ellipse cx="14" cy="14" rx="11" ry="8" fill="${C.y}"/><path d="M2 14h24" stroke="${C.y}" stroke-width="5" stroke-linecap="round"/></g><g transform="rotate(25 34 34)"><ellipse cx="34" cy="34" rx="9" ry="6.5" fill="${C.y}"/><path d="M24 34h20" stroke="${C.y}" stroke-width="4" stroke-linecap="round"/></g>`],
+ rombos:[C.p,C.r,36,`<path d="M18 2 32 18 18 34 4 18Z" fill="${C.r}"/><path d="M0 0 36 36M36 0 0 36" stroke="${C.k}" stroke-width="1.5"/>`],
+ rayos:[C.k,C.y,40,`<path d="M22 3 8 22h10l-4 15 18-21H21Z" fill="${C.y}"/>`],
+ ojos:[C.r,C.k,40,`<ellipse cx="20" cy="20" rx="15" ry="9" fill="#fff"/><circle cx="20" cy="20" r="6.5" fill="${C.k}"/><circle cx="22" cy="18" r="2" fill="#fff"/>`]};
+$("defs").insertAdjacentHTML("beforeend",Object.entries(D).map(([k,d])=>`<pattern id="p-${k}" width="${d[2]}" height="${d[2]}" patternUnits="userSpaceOnUse"><rect width="${d[2]}" height="${d[2]}" fill="${d[0]}"/>${d[3]}</pattern>`).join(""));
+const body=k=>`<g clip-path="url(#sock)"><rect width="200" height="250" fill="url(#p-${k})"/><path d="M40 0h100v34H40z" fill="${D[k][1]}"/><path d="M62 8v26M74 8v26M86 8v26M98 8v26M110 8v26M122 8v26" stroke="#0002" stroke-width="3"/><circle cx="54" cy="166" r="32" fill="${D[k][1]}"/><circle cx="168" cy="226" r="42" fill="${D[k][1]}"/><path d="M52 34v116c0 14 2 24 10 32l34 34c-10-26-24-40-26-66V34Z" fill="#0000001c"/></g>`;
+const sock=k=>`<svg viewBox="40 0 150 246" aria-hidden="true">${body(k)}</svg>`;
+const pair=(a,b)=>`<svg viewBox="28 0 226 262" aria-hidden="true"><g transform="translate(64 14)">${body(b)}</g><g transform="translate(-14)">${body(a)}</g></svg>`;
+const P=[
+ {id:1,a:"lunares",b:"rayas",es:"Lunes y martes",en:"Monday & Tuesday",c:"geo",p:12,bg:C.y},
+ {id:2,a:"limones",b:"olas",es:"Limonada de mar",en:"Seaside lemonade",c:"fig",p:14,bg:C.p},
+ {id:3,a:"damero",b:"rombos",es:"Jaque al tío",en:"Uncle's checkmate",c:"geo",p:12,bg:C.l},
+ {id:4,a:"rayos",b:"lunares",es:"Tormenta chica",en:"Small storm",c:"fig",p:14,bg:C.l},
+ {id:5,a:"ojos",b:"damero",es:"Te estoy viendo",en:"I see you",c:"fig",p:14,bg:C.p},
+ {id:6,a:"olas",b:"rayas",es:"Marinero en tierra",en:"Sailor ashore",c:"geo",p:12,bg:C.y},
+ {id:7,a:"rombos",b:"limones",es:"Domingo inglés",en:"English Sunday",c:"geo",p:13,bg:C.l},
+ {id:8,a:"rayos",b:"ojos",es:"Insomnio",en:"Insomnia",c:"fig",p:14,bg:C.y}];
+const keys=Object.keys(D),usd=n=>"USD "+n;
+let filter="all",mix=["olas","ojos"],cart=[];
+try{cart=JSON.parse(localStorage.getItem("parimpar"))||[]}catch{}
+cart=cart.filter(l=>D[l.a]&&D[l.b]&&l.q>0);
+$("line").innerHTML=["lunares","rombos","limones"].map(sock).join("");
+const nm=l=>l.id?P.find(p=>p.id===l.id)[lang]:t("Tu par impar","Your odd pair");
+function shop(){
+  $("chips").innerHTML=[["all",t("Todas","All")],["geo",t("Geométricas","Geometric")],["fig",t("Con dibujos","Illustrated")]].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${k===filter}">${n}</button>`).join("");
+  $("grid").innerHTML=P.filter(p=>filter==="all"||p.c===filter).map(p=>`<article class="item"><div class="pic" style="background:${p.bg}">${pair(p.a,p.b)}</div><div class="row"><h3>${p[lang]}</h3><span>${usd(p.p)}</span></div><p>${dn(p.a)} + ${dn(p.b)}</p><div class="buy"><select id="s${p.id}" aria-label="${t("Talle","Size")}"><option>S</option><option>L</option></select><button type="button" data-add="${p.id}">${t("Agregar","Add")}</button></div></article>`).join("")}
+const EN={rayas:"stripes",lunares:"dots",damero:"checks",olas:"waves",limones:"lemons",rombos:"argyle",rayos:"bolts",ojos:"eyes"};
+function dn(k){const s=lang==="en"?EN[k]:k;return s}
+function mixer(){$("mix").innerHTML=mix.map((k,i)=>`<button type="button" data-m="${i}" style="border:0;border-radius:14px;padding:20px;background:#fff" aria-label="${i?t("Cambiar media derecha","Change right sock"):t("Cambiar media izquierda","Change left sock")}">${i?sock(k):sock(k).replace("<svg",'<svg style="transform:scaleX(-1)"')}<span style="font-weight:600">${dn(k)}</span></button>`).join("")}
+function add(l){const f=cart.find(x=>x.a===l.a&&x.b===l.b&&x.s===l.s&&x.id===l.id);f?f.q++:cart.push({...l,q:1});draw();$("say").textContent=t("Agregado al carrito","Added to cart");if(!$("cart").open)$("cart").showModal()}
+function draw(){
+  try{localStorage.setItem("parimpar",JSON.stringify(cart))}catch{}
+  const n=cart.reduce((s,l)=>s+l.q,0),sub=cart.reduce((s,l)=>s+l.q*l.p,0),ship=sub>=40||!sub?0:5;
+  $("open").textContent=`${t("Carrito","Cart")} (${n})`;
+  $("lines").innerHTML=cart.map((l,i)=>`<li>${pair(l.a,l.b)}<div><b>${nm(l)}</b> · ${l.s}<div class="qty"><button type="button" data-q="${i},-1" aria-label="${t("Quitar uno","Remove one")}">−</button><b>${l.q}</b><button type="button" data-q="${i},1" aria-label="${t("Sumar uno","Add one")}">+</button></div></div><b>${usd(l.q*l.p)}</b></li>`).join("")||`<li style="display:block;border:0;padding:32px 0">${t("Todavía no elegiste ningún par.","You haven't picked a pair yet.")}</li>`;
+  $("df").innerHTML=n?`<div>${sub>=40?t("Tenés envío gratis","You have free shipping"):t(`Te faltan ${usd(40-sub)} para el envío gratis`,`${usd(40-sub)} away from free shipping`)}</div><div class="prog"><i style="width:${Math.min(100,sub/.4)}%"></i></div><div class="row"><span style="font-weight:400">${t("Envío","Shipping")}</span><span>${ship?usd(ship):t("Gratis","Free")}</span></div><div class="tot"><span>Total</span><span>${usd(sub+ship)}</span></div><button class="btn" type="button" id="pay">${t("Finalizar compra","Check out")}</button><p id="paid" role="status" style="font-size:15px;margin-top:10px"></p>`:""}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.f){filter=d.f;shop();document.querySelector(`[data-f=${filter}]`).focus()}
+  if(d.add){const p=P.find(p=>p.id==d.add);add({id:p.id,a:p.a,b:p.b,p:p.p,s:$("s"+p.id).value})}
+  if(d.m){const i=+d.m;do mix[i]=keys[(keys.indexOf(mix[i])+1)%keys.length];while(mix[0]===mix[1]);mixer();document.querySelector(`[data-m="${i}"]`).focus()}
+  if(d.q){const[i,k]=d.q.split(",").map(Number);cart[i].q+=k;if(!cart[i].q)cart.splice(i,1);draw();(document.querySelector(`[data-q="${d.q}"]`)||$("close")).focus()}
+  if(b.id==="pay")$("paid").textContent=t("Es una demostración: acá se conectaría el pago con Mercado Pago, Stripe o PayPal.","This is a demo: payment with Stripe, PayPal or Mercado Pago would connect here.")});
+$("addMix").onclick=()=>add({id:0,a:mix[0],b:mix[1],p:14,s:"L"});
+$("open").onclick=()=>$("cart").showModal();$("close").onclick=()=>$("cart").close();
+$("cart").onclick=e=>{if(e.target===$("cart"))$("cart").close()};
+document.addEventListener("lang",()=>{shop();mixer();draw()});applyLang();
+}</script>
+</body></html>
